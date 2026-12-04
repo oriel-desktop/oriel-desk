@@ -4,10 +4,11 @@
 //! there: pasting asks that program to write it into a pipe, so once it
 //! ends there is nothing left to paste. To keep it, what is copied is read
 //! at once, as the types worth keeping, and only when the clipboard then
-//! empties is what was read put back as the desk's own. Until then the
-//! program holds it as before: pasting still asks it, as whatever type
-//! is wanted, and it is not told it lost the clipboard (which some take
-//! as a sign to stop showing what was selected).
+//! empties, and stays empty for a moment, is what was read put back as
+//! the desk's own (some programs empty it before each new copy). Until
+//! then the program holds it as before: pasting still asks it, as
+//! whatever type is wanted, and it is not told it lost the clipboard
+//! (which some take as a sign to stop showing what was selected).
 //!
 //! An empty clipboard cannot be told apart from one its holder emptied
 //! on purpose (`wl-copy --clear`), so that is put back too; what the desk

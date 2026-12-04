@@ -22,6 +22,7 @@ use std::io::{Read, Write};
 use std::os::fd::{AsFd, FromRawFd, OwnedFd};
 use std::rc::Rc;
 use std::sync::Arc;
+use std::time::Duration;
 
 use oriel_ui::wayland::protocols::ext_data_control_v1::client::{
     ext_data_control_device_v1::{self as device, ExtDataControlDeviceV1},
@@ -31,7 +32,7 @@ use oriel_ui::wayland::protocols::ext_data_control_v1::client::{
 };
 use oriel_ui::wayland::protocols::wayland::client::wl_seat::WlSeat;
 use oriel_ui::wayland::{Listener, bind, listen, listen_as};
-use oriel_ui::{Scope, background};
+use oriel_ui::{Scope, background, sleep, spawn_local};
 
 mod history;
 mod keep;
@@ -71,6 +72,12 @@ struct Board {
     /// change; to be put back once it empties right after.
     kept: Option<(u64, keep::Kept)>,
 }
+
+/// How long the clipboard has to stay empty before what was kept of it
+/// is put back. Some programs take away what they copied before they put
+/// the next copy there (kitty does), and that copy, coming right after,
+/// must not be covered by the one before it.
+const SETTLE: Duration = Duration::from_millis(300);
 
 thread_local! {
     static BOARD: RefCell<Board> = RefCell::default();
@@ -137,7 +144,8 @@ fn told(event: device::Event) {
                 b.changes += 1;
                 let kept = b.kept.take();
                 if b.now.is_none() {
-                    return kept.filter(|(at, _)| *at == b.changes - 1).map(|(_, k)| k);
+                    let empty = b.changes;
+                    return kept.filter(|(at, _)| *at == empty - 1).map(|(_, k)| (empty, k));
                 }
                 if b.own > 0 {
                     b.own -= 1;
@@ -146,8 +154,8 @@ fn told(event: device::Event) {
                 }
                 None
             });
-            if let Some(kept) = back {
-                copy(kept);
+            if let Some((empty, kept)) = back {
+                put_back(empty, kept);
             }
         }
         // The primary selection (what is selected, for a middle click)
@@ -204,10 +212,28 @@ fn start_keeping(b: &Board) {
                 }
             });
             if let Some(kept) = gone {
-                copy(kept);
+                put_back(at + 1, kept);
             }
         },
     );
+}
+
+/// Puts back what was kept once the clipboard has been empty for
+/// [`SETTLE`] since change `empty`, and not if anything came meanwhile.
+fn put_back(empty: u64, kept: keep::Kept) {
+    Scope::root().run(|| {
+        spawn_local(async move {
+            sleep(SETTLE).await;
+            let still = BOARD.with(|b| {
+                let b = b.borrow();
+                b.changes == empty && b.now.is_none() && b.bound.is_some()
+            });
+            if still {
+                copy(kept);
+            }
+        })
+        .detach();
+    });
 }
 
 /// The types what is on the clipboard is offered as.
