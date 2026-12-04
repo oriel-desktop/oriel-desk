@@ -1,0 +1,50 @@
+[package]
+name = "oriel-desk"
+version = "0.1.0"
+edition = "2024"
+description = "The oriel desktop's interface drawn with oriel-ui: for now a dock of the open windows"
+license = "MIT"
+
+[dependencies]
+oriel-ui = { path = "../oriel-ui" }
+oriel-ui-i18n = { path = "../oriel-ui/i18n" }
+oriel-ui-lucide = { path = "../oriel-ui/lucide" }
+oriel-ui-blur = { path = "../oriel-ui/blur" }
+oriel-ui-effect = { path = "../oriel-ui/effect" }
+oriel-ui-layer = { path = "../oriel-ui/layer" }
+# The quick settings' sliders and switches.
+oriel-ui-widgets = { path = "../oriel-ui/widgets" }
+# The compositor's own socket and oriel-config's, from a thread of their own.
+oriel-ipc = { path = "../oriel-ipc" }
+# Print Screen's picture, made a PNG; and the pictures on the desktop,
+# made small.
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp"] }
+serde = "1"
+serde_json = "1"
+# poll(2) on a connection and on what wakes its thread.
+libc = "0.2"
+# The tray: StatusNotifierItem and DBusMenu on the session bus, from a
+# thread of their own with tokio's runtime on it; and the system's
+# services (NetworkManager, BlueZ, UPower…), asked from threads that wait.
+zbus = { version = "5", default-features = false, features = ["tokio", "blocking-api"] }
+# The sound server, through PulseAudio's protocol, with no libpulse.
+pulseaudio = "0.3"
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+futures-util = "0.3"
+log = "0.4"
+env_logger = "0.11"
+
+# Rasterizing glyphs and shaping text are too slow unoptimized.
+[profile.dev.package."*"]
+opt-level = 2
+
+# The settings (oriel-config, which keeps them, and the window that sets
+# them) and the lock are crates of their own beside the desk, as are the
+# services it shows (notifications, Nearby Share, recording), the input
+# method and the portal backend (with the process that shows a screen
+# through PipeWire), each still a process of its own (and the window that
+# sends through Nearby Share, beside its service), sharing its lock
+# file and target directory.
+[workspace]
+members = [".", "config", "settings", "lock", "notify", "share", "share/ui", "record", "im", "osk", "portal", "portal/screencast", "portal/ask"]
+default-members = [".", "config", "settings", "lock", "notify", "share", "share/ui", "record", "im", "osk", "portal", "portal/screencast", "portal/ask"]

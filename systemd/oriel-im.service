@@ -1,0 +1,25 @@
+# The input method of an oriel session. Programs reach it only through
+# the compositor, so it comes up once the compositor is ready, and is
+# started again when it ends badly; once it has done so four times
+# within half a minute it is left. Without it (systemctl --user mask
+# oriel-im) the session has no input method. Turned off in the settings
+# (enabled in oriel.im), it runs on without being the input method, so
+# that another may be, and waits to be turned on again.
+
+[Unit]
+Description=oriel-im, the input method of the oriel desktop
+PartOf=oriel-session.target
+# Its settings are oriel-config's; it goes on without them, and takes
+# them once that comes, but has them from the start when it is there.
+After=oriel-session.target oriel-config.service
+StartLimitIntervalSec=30
+StartLimitBurst=4
+
+[Service]
+Slice=session.slice
+ExecStart=@bindir@/oriel-im
+Restart=on-failure
+RestartSec=1
+
+[Install]
+WantedBy=oriel-session.target

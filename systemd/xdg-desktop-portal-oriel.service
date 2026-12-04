@@ -1,0 +1,20 @@
+# The desktop's own part of the session bus. It comes up with the oriel
+# session (oriel-session.target wants it), for the shell to find its
+# socket, and the bus starts it as well when one of its names is asked
+# for first. Outside an oriel session it exits at once, so that it does
+# not keep org.freedesktop.ScreenSaver from another desktop. What it
+# keeps is in files it writes whole, and the desktop's settings are
+# oriel-config's, so it is started again when it fails.
+
+[Unit]
+Description=Portal backend of the oriel desktop
+PartOf=graphical-session.target
+# After oriel-session.target, the compositor is listening. Outside an
+# oriel session that target is not started, and this orders nothing.
+After=graphical-session.target oriel-session.target
+
+[Service]
+Type=dbus
+BusName=org.freedesktop.impl.portal.desktop.oriel
+ExecStart=@libexecdir@/xdg-desktop-portal-oriel
+Restart=on-failure

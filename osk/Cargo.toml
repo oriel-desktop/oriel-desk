@@ -1,0 +1,25 @@
+[package]
+name = "oriel-osk"
+version = "0.1.0"
+edition = "2024"
+description = "The oriel desktop's on-screen keyboard: a floating layer surface whose keys go out through virtual-keyboard-v1"
+license = "MIT"
+
+[dependencies]
+oriel-ui = { path = "../../oriel-ui" }
+oriel-ui-lucide = { path = "../../oriel-ui/lucide" }
+oriel-ui-layer = { path = "../../oriel-ui/layer" }
+# What is behind the keyboard blurred; oriel-desk's `look` asks too.
+oriel-ui-blur = { path = "../../oriel-ui/blur" }
+# Its own socket (the server, on one thread of tokio), and oriel-config's
+# through oriel-desk's `link`, for how the desktop looks.
+oriel-ipc = { path = "../../oriel-ipc", features = ["server"] }
+tokio = { version = "1", features = ["rt", "sync", "net", "macros"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# The keymap the keys are sent with, written out by xkbcommon.
+xkbcommon = { version = "0.9", default-features = false }
+# poll(2), for oriel-desk's `link`, and the keymap's file in memory.
+libc = "0.2"
+log = "0.4"
+env_logger = "0.11"

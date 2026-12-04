@@ -1,0 +1,15 @@
+# Screen recording for the desktop. It only has to be there while a
+# session is, for the interface to talk to. Until a recording starts it
+# opens nothing but its own socket.
+
+[Unit]
+Description=Screen recording for the oriel desktop
+PartOf=oriel-session.target
+After=oriel-session.target
+
+[Service]
+ExecStart=@bindir@/oriel-record
+Restart=on-failure
+
+[Install]
+WantedBy=oriel-session.target

@@ -1,0 +1,25 @@
+[package]
+name = "oriel-portal-ask"
+version = "0.1.0"
+edition = "2024"
+description = "What xdg-desktop-portal-oriel asks the user, shown with oriel-ui"
+license = "MIT"
+
+[dependencies]
+oriel-ui = { path = "../../../oriel-ui" }
+oriel-ui-i18n = { path = "../../../oriel-ui/i18n" }
+oriel-ui-widgets = { path = "../../../oriel-ui/widgets" }
+# The tick by a chosen window.
+oriel-ui-lucide = { path = "../../../oriel-ui/lucide" }
+oriel-ui-layer = { path = "../../../oriel-ui/layer" }
+# oriel-desk's `look` asks whether the compositor blurs.
+oriel-ui-blur = { path = "../../../oriel-ui/blur" }
+# oriel-config's socket, as oriel-desk's `link` keeps it, and the
+# compositor's, asked whether the session is locked and which screen has
+# the focus.
+oriel-ipc = { path = "../../../oriel-ipc" }
+serde_json = "1"
+# poll(2), for oriel-desk's `link`.
+libc = "0.2"
+log = "0.4"
+env_logger = "0.11"

@@ -1,0 +1,33 @@
+[package]
+name = "xdg-desktop-portal-oriel"
+version = "0.1.0"
+edition = "2024"
+description = "oriel's portal backend: what programs ask of D-Bus, answered for the desktop"
+license = "MIT"
+
+[dependencies]
+# Its own socket, as every service of the desktop has one: oriel-ipc
+# listens and reads, and the daemon's one task answers.
+oriel-ipc = { path = "../../oriel-ipc", features = ["server"] }
+oriel-ui-palette = { path = "../../oriel-ui/palette" }
+# The session bus, on tokio's runtime: without its default features it
+# runs no executor of its own, and so no thread of its own.
+zbus = { version = "5", default-features = false, features = ["tokio"] }
+# One thread, everything on it.
+tokio = { version = "1", features = ["io-util", "macros", "net", "process", "rt", "sync", "time"] }
+# What oriel is asked, and what it answers; and what is asked on the
+# daemon's own socket.
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Reading what the bus tells one after another, and what the processes
+# that show screens say, all at once.
+futures-util = { version = "0.3", default-features = false, features = ["alloc"] }
+# Screenshots handed to programs, as PNG.
+png = "0.18"
+# libei's server end, for remote control programs that send what they
+# do over it (RemoteDesktop's ConnectToEIS); driven on tokio's loop here.
+reis = "0.7"
+
+[dev-dependencies]
+# libei's client end, to be a program that sends over the socket.
+reis = { version = "0.7", features = ["tokio"] }

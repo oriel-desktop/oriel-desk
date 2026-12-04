@@ -1,0 +1,15 @@
+# Quick Share for the desktop. It needs no display, only to be there while
+# a session is, for the interface to talk to. Until someone makes this
+# device visible it listens on nothing but its own socket.
+
+[Unit]
+Description=Quick Share for the oriel desktop
+PartOf=oriel-session.target
+After=oriel-session.target
+
+[Service]
+ExecStart=@bindir@/oriel-share
+Restart=on-failure
+
+[Install]
+WantedBy=oriel-session.target

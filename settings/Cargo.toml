@@ -1,0 +1,27 @@
+[package]
+name = "oriel-settings"
+version = "0.1.0"
+edition = "2024"
+description = "The settings window of oriel-desk, drawn with oriel-ui"
+license = "MIT"
+
+[dependencies]
+oriel-ui = { path = "../../oriel-ui" }
+oriel-ui-widgets = { path = "../../oriel-ui/widgets" }
+oriel-ui-lucide = { path = "../../oriel-ui/lucide" }
+# The words, in English and Chinese.
+oriel-ui-i18n = { path = "../../oriel-ui/i18n" }
+# Its own socket while the window is open (the server, on one thread of
+# tokio), and the services it shows: oriel-config, the compositor,
+# xdg-desktop-portal-oriel, oriel-notify, oriel-share.
+oriel-ipc = { path = "../../oriel-ipc", features = ["server"] }
+tokio = { version = "1", features = ["rt", "sync", "net", "macros"] }
+serde_json = "1"
+# The system's services (NetworkManager, BlueZ, UPower, logind, hostnamed)
+# and the sound server, asked directly: the desk's `machine` module.
+zbus = { version = "5", default-features = false, features = ["tokio", "blocking-api"] }
+libc = "0.2"
+serde = { version = "1", features = ["derive"] }
+pulseaudio = "0.3"
+log = "0.4"
+env_logger = "0.11"

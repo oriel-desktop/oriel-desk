@@ -1,0 +1,17 @@
+[package]
+name = "oriel-screencast"
+version = "0.1.0"
+edition = "2024"
+description = "One screen of the oriel desktop, shown to a program through PipeWire"
+license = "MIT"
+
+[dependencies]
+pipewire = { version = "0.10", features = ["v0_3_33"] }
+# oriel's own wire format and the client side of its protocols, from the
+# checkout beside this one: the protocols as oriel has them, and no other
+# Wayland library.
+wire = { path = "../../../oriel/crates/wire" }
+protocols = { path = "../../../oriel/crates/protocols", default-features = false }
+rustix = { version = "1", features = ["fs", "mm", "time"] }
+gbm = { version = "0.18", default-features = false }
+serde_json = "1"

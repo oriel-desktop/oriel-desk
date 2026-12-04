@@ -1,0 +1,16 @@
+# The desktop's notifications: the server of org.freedesktop.Notifications
+# on the session bus, which keeps them for oriel-desk to show. It comes up with the session rather than being started by the
+# bus, so that it does not take the name from another desktop's server.
+# What it keeps is lost when it stops, the user's choices excepted.
+
+[Unit]
+Description=Notifications of the oriel desktop
+PartOf=oriel-session.target
+After=oriel-session.target
+
+[Service]
+ExecStart=@bindir@/oriel-notify
+Restart=on-failure
+
+[Install]
+WantedBy=oriel-session.target

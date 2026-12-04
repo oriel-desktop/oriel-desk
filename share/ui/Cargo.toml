@@ -1,0 +1,22 @@
+[package]
+name = "oriel-share-ui"
+version = "0.1.0"
+edition = "2024"
+description = "The window that sends files and text through oriel-share, drawn with oriel-ui"
+license = "MIT"
+
+[dependencies]
+oriel-ui = { path = "../../../oriel-ui" }
+oriel-ui-i18n = { path = "../../../oriel-ui/i18n" }
+oriel-ui-widgets = { path = "../../../oriel-ui/widgets" }
+oriel-ui-lucide = { path = "../../../oriel-ui/lucide" }
+# oriel-desk's `look` asks whether the compositor blurs.
+oriel-ui-blur = { path = "../../../oriel-ui/blur" }
+# oriel-share's socket and oriel-config's, as oriel-desk's `link` keeps
+# them, and the one request whose answer is wanted.
+oriel-ipc = { path = "../../../oriel-ipc" }
+serde_json = "1"
+# poll(2), for oriel-desk's `link`.
+libc = "0.2"
+log = "0.4"
+env_logger = "0.11"

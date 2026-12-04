@@ -1,0 +1,30 @@
+# oriel-desk-lock, the lock of the oriel desktop drawn with oriel-ui: it
+# locks the session by Super+L, by loginctl lock-session, before the
+# machine sleeps and after it was left idle, and opens it again for the
+# user's password. It is a process of its own so that nothing oriel-desk
+# does can keep the session from being opened. It comes up with every
+# session.
+#
+# Should it stop answering, the watchdog ends it and it is started
+# again; the session stays locked meanwhile, and it takes the lock back.
+
+[Unit]
+Description=oriel-desk-lock, the lock screen of the oriel desktop
+PartOf=oriel-session.target
+# How it looks and when it locks are oriel-config's; it goes on without.
+After=oriel-session.target oriel-config.service
+StartLimitIntervalSec=30
+StartLimitBurst=4
+
+[Service]
+Slice=session.slice
+ExecStart=@bindir@/oriel-desk-lock
+Restart=always
+RestartSec=1
+# It tells systemd every ten seconds, from the thread that draws, that
+# it is still there.
+NotifyAccess=main
+WatchdogSec=30
+
+[Install]
+WantedBy=oriel-session.target

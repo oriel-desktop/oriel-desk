@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Nearby Share
+Name[zh_CN]=附近分享
+Comment=Send files, folders, text and links to Android devices nearby
+Comment[zh_CN]=把文件、文件夹、文字和链接发到附近的 Android 设备
+Icon=document-send
+Exec=oriel-share-ui -- %F
+Terminal=false
+Categories=Network;FileTransfer;
+MimeType=application/octet-stream;inode/directory;
+Keywords=quick share;nearby;send;android;phone;
+Keywords[zh_CN]=快速分享;附近;发送;安卓;手机;
+StartupWMClass=oriel-share-ui

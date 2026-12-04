@@ -1,0 +1,23 @@
+# The on-screen keyboard. It shows nothing until oriel-desk's button on
+# the bar (or `oriel-osk show`) asks on its socket; until then it holds a
+# connection to the compositor and its own socket, nothing more. Its
+# keys reach programs only through the compositor, so it comes up once
+# the compositor is ready, and is started again when it ends badly;
+# once it has done so four times within half a minute it is left.
+
+[Unit]
+Description=oriel-osk, the on-screen keyboard of the oriel desktop
+PartOf=oriel-session.target
+# How it looks is oriel-config's; it goes on without them.
+After=oriel-session.target oriel-config.service
+StartLimitIntervalSec=30
+StartLimitBurst=4
+
+[Service]
+Slice=session.slice
+ExecStart=@bindir@/oriel-osk
+Restart=on-failure
+RestartSec=1
+
+[Install]
+WantedBy=oriel-session.target

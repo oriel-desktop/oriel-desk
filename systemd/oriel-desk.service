@@ -1,0 +1,28 @@
+# oriel-desk, the desktop's interface drawn with oriel-ui: the wallpaper,
+# the dock with the tray, the time and the quick settings, and
+# notifications (which oriel-notify keeps). It comes up with every
+# session (without it, systemctl --user mask oriel-desk, the session has
+# no interface). It ends when every screen has gone, and is started
+# again.
+
+[Unit]
+Description=oriel-desk, the interface of the oriel desktop
+PartOf=oriel-session.target
+# How it looks is oriel-config's; it goes on without it, but drawn with
+# its defaults until that is there, so it waits for it to be.
+After=oriel-session.target oriel-config.service
+StartLimitIntervalSec=30
+StartLimitBurst=4
+
+[Service]
+# It says it is ready once the tray is there: what starts by itself at
+# login waits for that (app-@autostart.service.d/oriel.conf).
+Type=notify
+NotifyAccess=main
+Slice=session.slice
+ExecStart=@bindir@/oriel-desk
+Restart=always
+RestartSec=1
+
+[Install]
+WantedBy=oriel-session.target

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Name[zh_CN]=设置
+Comment=Network, Bluetooth, displays, sound, input, appearance and the rest of the desktop
+Comment[zh_CN]=网络、蓝牙、显示器、声音、输入设备、外观等桌面设置
+Icon=preferences-desktop
+Exec=oriel-settings
+Terminal=false
+Categories=Settings;
+Keywords=wallpaper;background;dock;theme;dark;network;wifi;bluetooth;display;sound;keyboard;mouse;touchpad;power;language;permissions;
+Keywords[zh_CN]=壁纸;背景;程序坞;主题;深色;网络;蓝牙;显示器;声音;键盘;鼠标;触摸板;电源;语言;权限;
+StartupWMClass=oriel-settings

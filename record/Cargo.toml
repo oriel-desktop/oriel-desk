@@ -1,0 +1,26 @@
+[package]
+name = "oriel-record"
+version = "0.1.0"
+edition = "2024"
+description = "Screen recording for the oriel desktop: a screen and its sound, into a file"
+license = "MIT"
+
+[dependencies]
+# The command line.
+clap = { version = "4", features = ["derive", "env"] }
+# Control runs on one thread; capturing, sound and encoding on threads of their own.
+tokio = { version = "1", features = ["io-util", "macros", "net", "rt", "signal", "sync", "time"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# The picture: where it comes from.
+# oriel's own wire format and the client side of its protocols, from the
+# checkout beside this one.
+wire = { path = "../../oriel/crates/wire" }
+protocols = { path = "../../oriel/crates/protocols", default-features = false }
+rustix = { version = "1", features = ["event", "fs"] }
+# Memory on the GPU, for the compositor to draw straight into.
+gbm = { version = "0.18", default-features = false }
+# Encoding on the GPU, the sound, and the file.
+ffmpeg-next = "9"
+# The local time, for the names of files.
+libc = "0.2"

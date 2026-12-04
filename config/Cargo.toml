@@ -1,0 +1,16 @@
+[package]
+name = "oriel-config"
+version = "0.1.0"
+edition = "2024"
+description = "Every program's settings on the oriel desktop, kept by namespace and told to whoever follows them over a socket"
+license = "MIT"
+
+[dependencies]
+# How the desktop's services talk: this one listens, and its command line connects.
+oriel-ipc = { path = "../../oriel-ipc", features = ["server"] }
+# One thread, one task holding the settings.
+tokio = { version = "1", features = ["rt", "sync", "net", "macros"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+log = "0.4"
+env_logger = "0.11"

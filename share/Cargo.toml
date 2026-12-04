@@ -1,0 +1,40 @@
+[package]
+name = "oriel-share"
+version = "0.1.0"
+edition = "2024"
+description = "Quick Share for the oriel desktop: sends to and receives from Android devices nearby"
+license = "MIT"
+
+[dependencies]
+# The command line.
+clap = { version = "4", features = ["derive", "env"] }
+# Everything runs on one thread; files are read and written on tokio's pool.
+tokio = { version = "1", features = ["fs", "io-util", "macros", "net", "rt", "signal", "sync", "time"] }
+# What the protocol's messages are, and what the socket says.
+prost = "0.14"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Finding devices on the network, and near by over Bluetooth through BlueZ.
+mdns-sd = "0.19"
+zbus = { version = "5", default-features = false, features = ["tokio"] }
+futures-util = { version = "0.3", default-features = false }
+# The handshake and what is encrypted after it.
+aes = "0.8"
+cbc = { version = "0.1", features = ["alloc"] }
+hkdf = "0.12"
+hmac = "0.12"
+p256 = { version = "0.13", features = ["ecdh"] }
+rand = { version = "0.9", features = ["std_rng"] }
+sha2 = "0.10"
+# Names on the wire, the type of a file sent, free space and hostname.
+base64 = "0.22"
+mime_guess = "2"
+rustix = { version = "1", features = ["fs", "system"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util"] }
+
+[build-dependencies]
+prost-build = "0.14"
+# Reads the .proto files itself, so that no protoc is needed to build.
+protox = "0.9"

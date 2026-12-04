@@ -1,0 +1,29 @@
+[package]
+name = "oriel-desk-lock"
+version = "0.1.0"
+edition = "2024"
+description = "The lock of the oriel desktop, drawn with oriel-ui"
+license = "MIT"
+
+[dependencies]
+oriel-ui = { path = "../../oriel-ui" }
+oriel-ui-i18n = { path = "../../oriel-ui/i18n" }
+oriel-ui-blur = { path = "../../oriel-ui/blur" }
+oriel-ui-layer = { path = "../../oriel-ui/layer" }
+oriel-ui-lock = { path = "../../oriel-ui/lock" }
+# The buttons of what is playing.
+oriel-ui-lucide = { path = "../../oriel-ui/lucide" }
+# The compositor's own socket, oriel-config's and the portal's.
+oriel-ipc = { path = "../../oriel-ipc" }
+serde_json = "1"
+# poll(2), the time, the user's account, and PAM opened by dlopen.
+libc = "0.2"
+# logind and UPower on the system bus, and the players (MPRIS) on the
+# session bus, each from a thread of its own; AccountsService, for the
+# user's picture, as oriel-desk's `machine` asks it (blocking calls).
+zbus = { version = "5", default-features = false, features = ["tokio", "blocking-api"] }
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+futures-util = "0.3"
+serde = "1"
+log = "0.4"
+env_logger = "0.11"
